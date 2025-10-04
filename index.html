@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spin & Earn Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    #wheel {
+      width: 250px;
+      height: 250px;
+      border: 10px solid #fff;
+      border-radius: 50%;
+      margin: 20px auto;
+      background: conic-gradient(
+        #ff7675 0deg 72deg,
+        #55efc4 72deg 144deg,
+        #ffeaa7 144deg 216deg,
+        #74b9ff 216deg 288deg,
+        #a29bfe 288deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #spinBtn {
+      background: #00b894;
+      color: white;
+    }
+    #inviteBtn {
+      background: #fd79a8;
+      color: white;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎰 Spin & Earn Game 🎁</h1>
+
+  <div id="wheel">SPIN</div>
+
+  <button id="spinBtn">🔄 Spin</button>
+  <button id="inviteBtn">👥 Invite</button>
+
+  <p id="result"></p>
+
+  <script>
+    const results = ["100 USDT", "200 Coins", "500 Coins", "50 Coins", "🎟️ 1 Ticket"];
+    const wheel = document.getElementById("wheel");
+    const resultText = document.getElementById("result");
+
+    // Spin Function
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * results.length);
+      const prize = results[randomIndex];
+
+      wheel.style.transition = "transform 3s ease-out";
+      wheel.style.transform = `rotate(${Math.random() * 5000}deg)`;
+
+      setTimeout(() => {
+        resultText.innerText = "🎉 आपको मिला: " + prize;
+      }, 3000);
+    });
+
+    // Invite Function
+    document.getElementById("inviteBtn").addEventListener("click", () => {
+      const inviteLink = "https://t.me/YourBotLink"; // यहां अपने टेलीग्राम बॉट का लिंक डालें
+      navigator.clipboard.writeText(inviteLink);
+      alert("✅ Invite लिंक कॉपी हो गया!\n👉 " + inviteLink);
+    });
+  </script>
+</body>
+  </html>
